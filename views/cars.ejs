@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/main.css" />
+</head>
+
+<body>
+    <div class="container mx-auto">        
+        <!-- menu -->
+        <div class="navbar bg-base-100 my-6">
+            <div class="flex-1">
+                <a class="btn btn-ghost text-xl" href="/cars">Rent a Car</a>
+            </div>
+            <div class="flex-none">
+                <a class="btn btn-neutral" href="/logout">Logout</a>
+            </div>
+        </div>
+
+        <!-- main content -->
+        <div class="grid grid-cols-3 gap-4 mt-6">        
+            <% for (let i = 0; i < cars.length; i++) { %>
+            <div class="card bg-base-100 w-96 shadow-xl card-bordered">
+                <figure>
+                    <img src= "<%= cars[i].imageUrl %>" />
+                </figure>
+                <div class="card-body">
+                    <h2 class="card-title"><%= cars[i].model %></h2>
+                    <p>Click the button to book this car</p>
+                    <div class="card-actions justify-end">
+                        <a href="/book" class="btn btn-primary">Book</a>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+
+</html>
